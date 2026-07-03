@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Movie Revenue Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Movie Revenue Prediction</h1>
+
+<form action="/predict" method="post">
+
+<label>Title</label>
+
+<input type="text"
+       name="title"
+       required>
+
+<label>Year</label>
+
+<input type="number"
+       name="year"
+       required>
+
+<label>IMDb ID</label>
+
+<input type="text"
+       name="imdb_id"
+       required>
+
+<label>TMDB ID</label>
+
+<input type="number"
+       name="tmdb_id"
+       required>
+
+<label>Trakt ID</label>
+
+<input type="number"
+       name="trakt_id"
+       required>
+
+<button type="submit">
+
+Predict Revenue
+
+</button>
+
+</form>
+
+{% if prediction %}
+
+<h2>
+
+Predicted Revenue
+
+</h2>
+
+<h3>
+
+${{ prediction }}
+
+</h3>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
